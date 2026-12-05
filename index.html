@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>특이점 낙관론 갤러리 — 투명 관리 내역</title>
+<style>
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { background:#ffffff; color:#111827; font-family:'Noto Sans KR','Malgun Gothic',-apple-system,sans-serif; line-height:1.6; }
+  .wrap { max-width:920px; margin:0 auto; padding:32px 20px 60px; }
+  header { border-bottom:2px solid #0f172a; padding-bottom:18px; margin-bottom:24px; }
+  .eyebrow { font-size:12px; font-weight:700; color:#2563eb; letter-spacing:0.04em; text-transform:uppercase; }
+  h1 { font-size:26px; font-weight:900; color:#0f172a; margin-top:4px; letter-spacing:-0.02em; }
+  .meta { margin-top:8px; font-size:13px; color:#64748b; display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
+  .meta a { color:#2563eb; text-decoration:none; font-weight:600; }
+  .meta a:hover { text-decoration:underline; }
+
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:24px; }
+  .kpi { background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:14px 16px; }
+  .kpi .lbl { font-size:12px; color:#64748b; font-weight:600; }
+  .kpi .num { font-size:24px; font-weight:900; color:#0f172a; margin-top:4px; }
+
+  .controls { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:18px; }
+  .tabs { display:flex; flex-wrap:wrap; gap:6px; }
+  .tab { background:#f1f5f9; color:#334155; border:1px solid #cbd5e1; border-radius:8px; padding:7px 12px; font-size:13px; font-weight:700; cursor:pointer; }
+  .tab.active { background:#0f172a; color:#ffffff; border-color:#0f172a; }
+  .search { border:1px solid #cbd5e1; border-radius:8px; padding:8px 12px; font-size:13px; width:240px; max-width:100%; }
+
+  .list { display:flex; flex-direction:column; gap:12px; }
+  .card { background:#ffffff; border:1px solid #e2e8f0; border-left:4px solid #0f172a; border-radius:10px; padding:16px 18px; box-shadow:0 1px 3px rgba(15,23,42,0.04); }
+  .card.mgr { border-left-color:#2563eb; background:#f8fbff; }
+  .card.ban { border-left-color:#dc2626; }
+  .card-top { display:flex; flex-wrap:wrap; gap:8px; align-items:center; justify-content:space-between; margin-bottom:8px; }
+  .badges { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  .badge { font-size:11.5px; font-weight:800; padding:3px 8px; border-radius:6px; }
+  .b-del { background:#fff7ed; color:#c2410c; border:1px solid #fed7aa; }
+  .b-ban { background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; }
+  .b-rule { background:#f1f5f9; color:#334155; }
+  .b-mgr { background:#dbeafe; color:#1d4ed8; }
+  .b-type { background:#f8fafc; color:#475569; border:1px solid #e2e8f0; }
+  .date { font-size:12px; color:#64748b; }
+
+  .title { font-size:16px; font-weight:800; color:#0f172a; margin-bottom:4px; word-break:break-word; }
+  .author { font-size:13px; color:#475569; margin-bottom:10px; }
+  .box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:8px; padding:10px 12px; font-size:13.5px; color:#1e293b; margin-bottom:8px; white-space:pre-wrap; word-break:break-word; }
+  .box-label { font-size:11.5px; font-weight:800; color:#64748b; margin-bottom:3px; display:block; }
+  .reason { background:#fffbeb; border:1px solid #fde68a; border-radius:8px; padding:10px 12px; font-size:13.5px; color:#78350f; }
+
+  .empty { text-align:center; padding:40px 16px; color:#64748b; font-size:14px; border:1px dashed #cbd5e1; border-radius:10px; }
+  footer { margin-top:36px; padding-top:16px; border-top:1px solid #e2e8f0; font-size:12.5px; color:#64748b; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="eyebrow">Public Moderation Transparency Log</div>
+    <h1>특이점 낙관론 갤러리 투명 관리 내역</h1>
+    <div class="meta">
+      <span id="updatedAt">업데이트 확인 중...</span>
+      <span>·</span>
+      <a href="https://gall.dcinside.com/mgallery/board/lists/?id=singularityopt" target="_blank">특이점 낙관론 갤러리 바로가기 ↗</a>
+    </div>
+  </header>
+
+  <div class="kpis" id="kpis"></div>
+
+  <div class="controls">
+    <div class="tabs">
+      <button class="tab active" onclick="setFilter('all', this)">전체 조치</button>
+      <button class="tab" onclick="setFilter('post', this)">게시글 조치</button>
+      <button class="tab" onclick="setFilter('comment', this)">댓글 조치</button>
+      <button class="tab" onclick="setFilter('manager', this)">매니저 본인 조치</button>
+    </div>
+    <input id="q" class="search" placeholder="제목·작성자·내용·사유 검색" oninput="render()">
+  </div>
+
+  <div id="list" class="list"></div>
+
+  <footer>
+    ※ 본 페이지는 특이점 낙관론 마이너 갤러리 공지 4·5·6번에 따라 AI 보조 봇의 실제 삭제·차단 내역을 투명하게 공개합니다.<br>
+    ※ 개인정보 보호를 위해 이용자의 IP 및 고정닉 식별 ID는 공개하지 않으며, 판정에 이의가 있으시면 글 번호와 함께 갤러리 이의 제기 글에 댓글로 남겨주세요.
+  </footer>
+</div>
+
+<script>
+let DATA = null;
+let FILTER = 'all';
+
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function setFilter(f, btn) {
+  FILTER = f;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  render();
+}
+function render() {
+  if (!DATA) return;
+  const q = (document.getElementById('q').value || '').trim().toLowerCase();
+  const items = DATA.items.filter(it => {
+    if (FILTER === 'post' && it.kind !== 'post') return false;
+    if (FILTER === 'comment' && it.kind !== 'comment') return false;
+    if (FILTER === 'manager' && !it.is_manager) return false;
+    if (q) {
+      const hay = `${it.no} ${it.title} ${it.writer_nick} ${it.body} ${it.reason}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  const wrap = document.getElementById('list');
+  if (!items.length) {
+    wrap.innerHTML = '<div class="empty">조건에 해당하는 조치 내역이 없습니다.</div>';
+    return;
+  }
+  wrap.innerHTML = items.map(it => {
+    const isBan = it.action === 'delete_ban';
+    const actBadge = isBan
+      ? '<span class="badge b-ban">삭제 + 차단</span>'
+      : '<span class="badge b-del">삭제</span>';
+    const typeBadge = it.kind === 'post'
+      ? `<span class="badge b-type">게시글 #${it.no}</span>`
+      : `<span class="badge b-type">댓글 (원글 #${it.post_no})</span>`;
+    const mgrBadge = it.is_manager ? '<span class="badge b-mgr">매니저 본인 조치</span>' : '';
+    const cardCls = `card ${it.is_manager ? 'mgr' : ''} ${isBan ? 'ban' : ''}`;
+    return `
+      <article class="${cardCls}">
+        <div class="card-top">
+          <div class="badges">
+            ${typeBadge}
+            ${actBadge}
+            <span class="badge b-rule">공지 ${esc(it.rule)}번</span>
+            ${mgrBadge}
+          </div>
+          <span class="date">${esc(it.judged_at)}</span>
+        </div>
+        <div class="title">${esc(it.title || '(제목 없음)')}</div>
+        <div class="author">작성자: <strong>${esc(it.writer_nick || 'ㅇㅇ')}</strong>${it.is_manager ? ' (매니저)' : ''}</div>
+        <div class="box"><span class="box-label">${it.kind === 'post' ? '글 내용' : '댓글 내용'}</span>${esc(it.body || '(본문 미저장 — 업그레이드 이전 기록)')}</div>
+        <div class="reason"><span class="box-label" style="color:#92400e;">삭제·조치 이유</span>${esc(it.reason)}</div>
+      </article>`;
+  }).join('');
+}
+
+async function init() {
+  const res = await fetch('./data.json?t=' + Date.now());
+  DATA = await res.json();
+  document.getElementById('updatedAt').textContent = '마지막 자동 갱신: ' + DATA.updated_at + ' (KST)';
+  const s = DATA.summary;
+  document.getElementById('kpis').innerHTML = `
+    <div class="kpi"><div class="lbl">누적 검토 게시글</div><div class="num">${s.total_posts_checked}</div></div>
+    <div class="kpi"><div class="lbl">누적 검토 댓글</div><div class="num">${s.total_comments_checked}</div></div>
+    <div class="kpi"><div class="lbl">조치된 게시글</div><div class="num" style="color:#c2410c">${s.moderated_posts}</div></div>
+    <div class="kpi"><div class="lbl">조치된 댓글</div><div class="num" style="color:#c2410c">${s.moderated_comments}</div></div>
+    <div class="kpi"><div class="lbl">매니저 본인 조치</div><div class="num" style="color:#2563eb">${s.manager_actions}</div></div>
+  `;
+  render();
+}
+init();
+</script>
+</body>
+</html>
