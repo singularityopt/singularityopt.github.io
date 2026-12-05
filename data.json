@@ -1,14 +1,27 @@
 {
   "gallery_id": "singularityopt",
-  "updated_at": "2026-12-06 00:52:47",
+  "updated_at": "2026-12-06 03:50:21",
   "summary": {
-    "total_posts_checked": 107,
-    "total_comments_checked": 168,
-    "moderated_posts": 2,
+    "total_posts_checked": 109,
+    "total_comments_checked": 171,
+    "moderated_posts": 3,
     "moderated_comments": 0,
     "manager_actions": 1
   },
   "items": [
+    {
+      "kind": "post",
+      "no": 243,
+      "post_no": 243,
+      "title": "암호학의 최근 진전에 관한 오픈AI와 앤트로픽의 공동 성명",
+      "writer_nick": "초존도초",
+      "is_manager": false,
+      "body": "",
+      "rule": "4",
+      "action": "delete",
+      "reason": "출처가 없는 새로운 소식이나 정보의 단정적 게시글은 삭제 대상입니다.",
+      "judged_at": "2026-12-06 03:50:21"
+    },
     {
       "kind": "post",
       "no": 230,
