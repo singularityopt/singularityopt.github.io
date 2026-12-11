@@ -77,32 +77,32 @@
 
   <details class="rules-box" open>
     <summary>
-      <span>AI 보조 봇 자동 삭제·차단 기준</span>
+      <span>AI 보조 봇 자동 삭제·단계별 차단 기준 (6시간 → 1일 → 7일 → 31일)</span>
       <span style="font-size:12px;color:#2563eb;font-weight:700;white-space:nowrap;">접기/펼치기 ▾</span>
     </summary>
     <div class="rules-grid">
       <div class="rule-card">
-        <div class="rule-head">공지 1번 <span class="rule-sub">존중 없는 악의적 공격·비하</span></div>
+        <div class="rule-head">공지 1번 <span class="rule-sub">다름을 틀림으로 혼동한 비하·조롱·낙인</span></div>
         <div class="rule-flow">
-          <span>1~2회</span><span class="badge b-del">삭제만</span>
-          <span>→ 3회 누적</span><span class="badge b-ban">삭제 + 31일 차단</span>
+          <span>위반 시</span><span class="badge b-del">글 삭제</span>
+          <span>+</span><span class="badge b-ban">차단 단계 +1</span>
         </div>
-        <div class="rule-desc">유일한 자동 31일 차단 사유입니다. '선충이'·'특슬람' 같은 호칭 단어 자체는 허용하며, 근거 없이 상대를 깎아내리며 반박을 끝낼 때만 적용합니다.</div>
+        <div class="rule-desc">글 삭제와 함께 차단 단계를 한 칸 올립니다(6시간→1일→7일→31일). '선충이'·'특슬람' 같은 호칭 단어 자체는 허용하며, 근거 없이 상대를 깎아내리며 반박을 끝낼 때만 적용합니다.</div>
       </div>
 
       <div class="rule-card">
         <div class="rule-head">공지 2번 <span class="rule-sub">비관론·과도기론·디스토피아론</span></div>
         <div class="rule-flow">
-          <span>모든 회차</span><span class="badge b-del">삭제만</span>
-          <span style="color:#64748b;">(자동 차단 없음)</span>
+          <span>1~2회</span><span class="badge b-del">삭제만</span>
+          <span>→ 3회 누적</span><span class="badge b-ban">차단 단계 +1</span>
         </div>
-        <div class="rule-desc">가치관 차이(갤러리 범위 밖)이므로 자동 차단하지 않고 글만 내립니다. 문제를 해결 대상으로 다루는 글은 통과합니다.</div>
+        <div class="rule-desc">가치관 차이(갤러리 범위 밖)이므로 바로 차단하지 않고 글만 내립니다. 삭제가 3회 누적될 때마다 차단 단계가 한 칸 올라가며(삭제 누적 0 초기화), 문제를 해결 대상으로 다루는 글은 통과합니다.</div>
       </div>
 
       <div class="rule-card">
         <div class="rule-head">공지 4번 <span class="rule-sub">출처 누락 · 이미지 첨부 글</span></div>
         <div class="rule-flow">
-          <span>모든 회차</span><span class="badge b-rule">매니저 검토</span>
+          <span>이미지 첨부</span><span class="badge b-rule">매니저 검토</span>
           <span style="color:#64748b;">(자동 삭제·차단 금지)</span>
         </div>
         <div class="rule-desc">캡처·트윗 펌글 등 이미지 안에 출처가 있을 수 있어, 억울한 삭제·차단 방지를 위해 봇이 자동 제재하지 않고 매니저 검토로 넘깁니다.</div>
@@ -117,6 +117,7 @@
       </div>
     </div>
     <div class="rules-note">
+      • <strong>단계별 차단 &amp; 30일 감쇠</strong>: 차단 기간은 <strong>6시간 → 1일 → 7일 → 31일</strong>(마지막 단계 이후 31일 유지) 순으로 적용되며, <strong>30일 동안 제재가 없으면 차단 단계가 한 칸 내려가고(60일이면 두 칸, 최저 0단계) 삭제 누적은 0으로 초기화</strong>됩니다.<br>
       • <strong>확신도 안전장치</strong>: AI 확신도가 기준(삭제 0.85 / 차단 0.90) 미만이면 자동 조치하지 않고 매니저 검토로 넘깁니다.<br>
       • <strong>통과(pass) 대상</strong>: 희망·상상 글, 근거 있는 반박, 정치·주식 등 개인 선호 표현, 사람을 향하지 않은 감탄형 욕설.
     </div>
@@ -181,6 +182,7 @@ function render() {
       ? `<span class="badge b-type">게시글 #${it.no}</span>`
       : `<span class="badge b-type">댓글 (원글 #${it.post_no})</span>`;
     const mgrBadge = it.is_manager ? '<span class="badge b-mgr">매니저 본인 조치</span>' : '';
+    const noteBadge = it.note ? `<span class="badge b-type">${esc(it.note)}</span>` : '';
     const cardCls = `card ${it.is_manager ? 'mgr' : ''} ${isBan ? 'ban' : ''}`;
     return `
       <article class="${cardCls}">
@@ -189,6 +191,7 @@ function render() {
             ${typeBadge}
             ${actBadge}
             <span class="badge b-rule">공지 ${esc(it.rule)}번</span>
+            ${noteBadge}
             ${mgrBadge}
           </div>
           <span class="date">${esc(it.judged_at)}</span>

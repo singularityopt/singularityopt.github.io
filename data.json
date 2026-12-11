@@ -1,27 +1,14 @@
 {
   "gallery_id": "singularityopt",
-  "updated_at": "2026-12-12 01:24:43",
+  "updated_at": "2026-12-12 01:26:43",
   "summary": {
-    "total_posts_checked": 2,
+    "total_posts_checked": 1,
     "total_comments_checked": 0,
-    "moderated_posts": 2,
+    "moderated_posts": 1,
     "moderated_comments": 0,
     "manager_actions": 0
   },
   "items": [
-    {
-      "kind": "post",
-      "no": 11,
-      "post_no": 11,
-      "title": "욕설2",
-      "writer_nick": "유저",
-      "is_manager": false,
-      "body": "본문",
-      "rule": "1",
-      "action": "delete_ban",
-      "reason": "조롱",
-      "judged_at": "2026-12-12 01:24:43"
-    },
     {
       "kind": "post",
       "no": 10,
@@ -32,8 +19,9 @@
       "body": "본문",
       "rule": "1",
       "action": "delete_ban",
+      "note": "차단 1단계 (6시간) — 공지 1번",
       "reason": "조롱",
-      "judged_at": "2026-12-12 01:24:40"
+      "judged_at": "2026-12-12 01:26:43"
     }
   ]
 }
