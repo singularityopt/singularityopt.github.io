@@ -1,6 +1,6 @@
 {
   "gallery_id": "singularityopt",
-  "updated_at": "2026-12-14 10:36:08",
+  "updated_at": "2026-12-14 10:36:41",
   "summary": {
     "total_posts_checked": 1,
     "total_comments_checked": 0,
@@ -21,7 +21,7 @@
       "action": "delete_ban",
       "note": "차단 1단계 (6시간) — 공지 1번",
       "reason": "조롱",
-      "judged_at": "2026-12-14 10:36:08"
+      "judged_at": "2026-12-14 10:36:41"
     }
   ]
 }
