@@ -1,14 +1,28 @@
 {
   "gallery_id": "singularityopt",
-  "updated_at": "2026-12-20 16:27:53",
+  "updated_at": "2026-12-20 16:33:35",
   "summary": {
-    "total_posts_checked": 267,
+    "total_posts_checked": 268,
     "total_comments_checked": 290,
-    "moderated_posts": 8,
+    "moderated_posts": 9,
     "moderated_comments": 0,
-    "manager_actions": 3
+    "manager_actions": 4
   },
   "items": [
+    {
+      "kind": "post",
+      "no": 420,
+      "post_no": 420,
+      "title": "이제는 모드 커뮤들이 긴 과도기, 디토론을 밀고 있음",
+      "writer_nick": "박노이호",
+      "is_manager": true,
+      "body": "다음 골대는 어딜까? 아니면 이번에는 골대가 없어지려나",
+      "rule": "2",
+      "action": "delete",
+      "note": "매니저 엄격 기준 적용",
+      "reason": "매니저 엄격 기준 적용: 모드 커뮤니티가 긴 과도기나 디스토피아론을 밀고 있다는 내용의 비관론 및 과도기론을 다루고 있어 공지 2번 기준에 따라 삭제로 판정합니다.",
+      "judged_at": "2026-12-20 16:33:35"
+    },
     {
       "kind": "post",
       "no": 419,
